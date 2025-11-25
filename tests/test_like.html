@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Like</title>
+<style> body { font-family: Arial; padding: 20px; } </style>
+</head>
+<body>
+
+<h2>❤️ Testar Like</h2>
+
+<input id="token" placeholder="Token">
+<input id="id" placeholder="ID do evento">
+<button onclick="like()">Dar Like</button>
+
+<pre id="resultado"></pre>
+
+<script>
+function like() {
+    fetch("/evento-app/api/eventos/like.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": token.value
+        },
+        body: JSON.stringify({ evento_id: id.value })
+    })
+    .then(r => r.text())
+    .then(r => resultado.textContent = r);
+}
+</script>
+
+</body>
+</html>
+

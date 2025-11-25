@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Comentários</title>
+<style>
+body { font-family: Arial; padding: 20px; }
+</style>
+</head>
+<body>
+
+<h2>💬 Testar Comentários</h2>
+
+<input id="token" placeholder="Token">
+<input id="id" placeholder="ID do evento">
+<textarea id="texto" placeholder="Comentário"></textarea>
+<button onclick="enviar()">Enviar Comentário</button>
+
+<pre id="resultado"></pre>
+
+<script>
+function enviar() {
+    fetch("/evento-app/api/eventos/comentar.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": token.value
+        },
+        body: JSON.stringify({
+            evento_id: id.value,
+            texto: texto.value
+        })
+    })
+    .then(r => r.text())
+    .then(r => resultado.textContent = r);
+}
+</script>
+
+</body>
+</html>
+

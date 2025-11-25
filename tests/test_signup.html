@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Teste Signup</title>
+<style>
+body { font-family: Arial; padding: 20px; background: #eef; }
+input, button { width: 100%; padding: 10px; margin: 5px 0; }
+</style>
+</head>
+<body>
+
+<h2>🟢 Testar Cadastro</h2>
+
+<input id="email" placeholder="E-mail">
+<input id="senha" placeholder="Senha" type="password">
+<button onclick="cadastrar()">Cadastrar</button>
+
+<pre id="resultado"></pre>
+
+<script>
+function cadastrar() {
+    fetch("/evento-app/api/auth/signup.php", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            email: email.value,
+            senha: senha.value
+        })
+    })
+    .then(r => r.text())
+    .then(r => resultado.textContent = r);
+}
+</script>
+
+</body>
+</html>
+

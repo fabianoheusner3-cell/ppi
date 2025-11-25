@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Admin - Eventos</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo"><div class="dot"></div><h2>Evento • Admin</h2></div>
+    <nav class="navlinks">
+      <a href="login.html">Login</a>
+      <a href="cadastro.html">Cadastro</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="admin.html" class="active">Admin</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="header">
+      <h2>Painel Admin</h2>
+      <div class="actions">
+        <div class="user-pill">Admin</div>
+        <button id="btnLogout" class="ghost">Sair</button>
+      </div>
+    </div>
+
+    <div class="admin-container card">
+      <h3>Criar Evento</h3>
+      <form id="admin_form">
+        <div class="form-row">
+          <div class="col">
+            <input id="admin_title" placeholder="Título" required>
+          </div>
+          <div class="col">
+            <input id="admin_date" type="datetime-local" required>
+          </div>
+        </div>
+        <input id="admin_capacity" type="number" placeholder="Vagas" value="20" required>
+        <textarea id="admin_description" placeholder="Descrição"></textarea>
+        <button class="primary" type="submit">Criar Evento</button>
+      </form>
+
+      <h3 style="margin-top:18px;">Eventos cadastrados</h3>
+      <table class="table">
+        <thead><tr><th>ID</th><th>Título</th><th>Data</th><th>Vagas</th><th>Ações</th></tr></thead>
+        <tbody id="admin_table_body"></tbody>
+      </table>
+    </div>
+
+    <div class="footer">EventoApp • Painel administrativo</div>
+  </main>
+</div>
+
+<script src="../assets/script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Listar Eventos</title>
+<style>
+body { font-family: Arial; padding: 20px; background: #fdf6e3; }
+button { padding: 10px; }
+</style>
+</head>
+<body>
+
+<h2>🟠 Listar Eventos</h2>
+
+<button onclick="listar()">Carregar Eventos</button>
+
+<pre id="resultado"></pre>
+
+<script>
+function listar() {
+    fetch("/evento-app/api/eventos/listar_eventos.php")
+    .then(r => r.text())
+    .then(r => resultado.textContent = r);
+}
+</script>
+
+</body>
+</html>
+

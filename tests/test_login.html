@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Teste Login</title>
+<style>
+body { font-family: Arial; padding: 20px; background: #efe; }
+input, button { width: 100%; padding: 10px; margin: 5px 0; }
+</style>
+</head>
+<body>
+
+<h2>🔵 Testar Login</h2>
+
+<input id="email" placeholder="E-mail">
+<input id="senha" placeholder="Senha" type="password">
+<button onclick="logar()">Logar</button>
+
+<pre id="resultado"></pre>
+
+<script>
+function logar() {
+    fetch("/evento-app/api/auth/login.php", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            email: email.value,
+            senha: senha.value
+        })
+    })
+    .then(r => r.text())
+    .then(r => resultado.textContent = r);
+}
+</script>
+
+</body>
+</html>
+

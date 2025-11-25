@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Criar Evento</title>
+<style>
+body { font-family: Arial; padding: 20px; background: #ffe; }
+input, textarea, button { width: 100%; padding: 10px; margin: 5px 0; }
+</style>
+</head>
+<body>
+
+<h2>🟣 Criar Evento</h2>
+
+<input id="token" placeholder="Cole aqui o token JWT">
+<input id="titulo" placeholder="Título">
+<textarea id="descricao" placeholder="Descrição"></textarea>
+
+<button onclick="criar()">Criar Evento</button>
+<pre id="resultado"></pre>
+
+<script>
+function criar() {
+    fetch("/evento-app/api/eventos/criar_evento.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": token.value
+        },
+        body: JSON.stringify({
+            titulo: titulo.value,
+            descricao: descricao.value
+        })
+    })
+    .then(r => r.text())
+    .then(r => resultado.textContent = r);
+}
+</script>
+
+</body>
+</html>
+
